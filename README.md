@@ -41,12 +41,10 @@ sequenceDiagram
     SVC->>PRV: process_payment(details)
     PRV-->>SVC: Success (Provider Ref)
     
-    rect rgb(240, 240, 240)
-        Note over SVC, WLT: Atomic Database Transaction
-        SVC->>LDG: Debit Main Asset Ledger
-        SVC->>WLT: Credit User Wallet
-        SVC->>LDG: Credit Customer Deposits Ledger
-    end
+    Note over SVC, WLT: Atomic Database Transaction
+    SVC->>LDG: Debit Main Asset Ledger
+    SVC->>WLT: Credit User Wallet
+    SVC->>LDG: Credit Customer Deposits Ledger
     
     SVC-->>API: Success Response
     API-->>Ext: Completed
@@ -67,15 +65,13 @@ sequenceDiagram
     User->>API: Initiates Intra Transfer
     API->>SVC: process_intra_transfer(dto)
     
-    rect rgb(240, 240, 240)
-        Note over SVC, LDG: Atomic Database Transaction
-        SVC->>SWLT: Debit (Amount + Fee)
-        SVC->>LDG: Credit Transit Account
-        SVC->>LDG: Debit Transit (Amount)
-        SVC->>RWLT: Credit Recipient Wallet
-        alt if fee > 0
-            SVC->>LDG: Credit Fee Revenue
-        end
+    Note over SVC, LDG: Atomic Database Transaction
+    SVC->>SWLT: Debit (Amount + Fee)
+    SVC->>LDG: Credit Transit Account
+    SVC->>LDG: Debit Transit (Amount)
+    SVC->>RWLT: Credit Recipient Wallet
+    alt if fee > 0
+        SVC->>LDG: Credit Fee Revenue
     end
     
     SVC-->>API: Success Response
@@ -98,11 +94,9 @@ sequenceDiagram
     User->>API: Initiates Inter Transfer
     API->>SVC: process_inter_transfer(dto)
     
-    rect rgb(240, 240, 240)
-        Note over SVC, LDG: Atomic Database Transaction
-        SVC->>SWLT: Debit (Amount + Fee)
-        SVC->>LDG: Credit Transit Account
-    end
+    Note over SVC, LDG: Atomic Database Transaction
+    SVC->>SWLT: Debit (Amount + Fee)
+    SVC->>LDG: Credit Transit Account
     
     SVC->>PRV: Get Active Provider
     SVC->>PRV: process_payment(details)
